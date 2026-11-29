@@ -18,17 +18,17 @@ This repository is built using **FastAPI, React, Next.js**.
 ### Core Services
 
 - **worker-asr**: Microservice part of the architecture.
-- **web**: Microservice part of the architecture.
 - **worker-cv**: Microservice part of the architecture.
 - **api**: Microservice part of the architecture.
+- **web**: Microservice part of the architecture.
 - **worker-metrics**: Microservice part of the architecture.
 
 
 ## Repository Structure
 - **[worker-asr](services/worker-asr)**
-- **[web](services/web)**
 - **[worker-cv](services/worker-cv)**
 - **[api](services/api)**
+- **[web](services/web)**
 - **[worker-metrics](services/worker-metrics)**
 
 ## Architecture Diagrams
@@ -40,12 +40,12 @@ graph TD
     subgraph Services
         worker_asr["worker-asr"]
         click worker_asr href "services/worker-asr" "Go to worker-asr source"
-        web["web"]
-        click web href "services/web" "Go to web source"
         worker_cv["worker-cv"]
         click worker_cv href "services/worker-cv" "Go to worker-cv source"
         api["api"]
         click api href "services/api" "Go to api source"
+        web["web"]
+        click web href "services/web" "Go to web source"
         worker_metrics["worker-metrics"]
         click worker_metrics href "services/worker-metrics" "Go to worker-metrics source"
     end
