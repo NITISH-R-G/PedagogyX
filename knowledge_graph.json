@@ -10,8 +10,8 @@
       "path": "services/worker-asr"
     },
     {
-      "name": "web",
-      "path": "services/web"
+      "name": "worker-metrics",
+      "path": "services/worker-metrics"
     },
     {
       "name": "worker-cv",
@@ -22,168 +22,151 @@
       "path": "services/api"
     },
     {
-      "name": "worker-metrics",
-      "path": "services/worker-metrics"
+      "name": "web",
+      "path": "services/web"
     }
   ],
   "modules": [
     "benchmark.py",
     "test_download_benchmark.py",
-    "benchmarks/bench_ollama.py",
-    "benchmarks/bench_yolo_trt.py",
-    "benchmarks/bench_whisper.py",
     "benchmarks/test_bench_ollama.py",
-    "benchmarks/tests/__init__.py",
+    "benchmarks/bench_ollama.py",
+    "benchmarks/bench_whisper.py",
+    "benchmarks/bench_yolo_trt.py",
     "benchmarks/tests/test_bench_whisper.py",
-    "tools/mock-capture/mock_capture.py",
+    "benchmarks/tests/__init__.py",
     "tools/dat-session-sim/dat_session_cli.py",
-    "packages/capture-core/py/pedagogyx_core/__init__.py",
-    "packages/capture-core/py/pedagogyx_core/models.py",
-    "scripts/automation/readme_generator.py",
-    "scripts/automation/repo_analyzer.py",
-    "scripts/automation/ai_doc_agent.py",
+    "tools/mock-capture/mock_capture.py",
+    "scripts/automation/ai_qa_agent.py",
     "scripts/automation/diagram_generator.py",
     "scripts/automation/generate_health_dashboard.py",
-    "scripts/automation/ai_qa_agent.py",
-    "services/worker-asr/worker/processor.py",
-    "services/worker-asr/worker/asr_main.py",
+    "scripts/automation/repo_analyzer.py",
+    "scripts/automation/ai_doc_agent.py",
+    "scripts/automation/readme_generator.py",
     "services/worker-asr/tests/test_processor.py",
+    "services/worker-asr/worker/asr_main.py",
+    "services/worker-asr/worker/processor.py",
+    "services/worker-metrics/tests/test_metrics_main.py",
+    "services/worker-metrics/worker/metrics_main.py",
     "services/worker-cv/tests/test_cv_main.py",
-    "services/api/tests/__init__.py",
-    "services/api/tests/test_main.py",
-    "services/api/tests/test_config.py",
-    "services/api/tests/test_dat_db.py",
     "services/api/tests/test_health.py",
-    "services/api/tests/test_queue.py",
-    "services/api/tests/test_schools.py",
     "services/api/tests/test_dat_routes_extended.py",
-    "services/api/tests/test_dat_routes.py",
+    "services/api/tests/test_schools.py",
     "services/api/tests/test_db.py",
+    "services/api/tests/test_dat_db.py",
+    "services/api/tests/test_queue.py",
+    "services/api/tests/test_main.py",
+    "services/api/tests/test_dat_routes.py",
     "services/api/tests/test_sessions.py",
     "services/api/tests/test_storage.py",
-    "services/api/tests/app/__init__.py",
-    "services/api/tests/app/test_config.py",
+    "services/api/tests/__init__.py",
+    "services/api/tests/test_config.py",
     "services/api/tests/app/test_minio_client.py",
     "services/api/tests/app/test_dat_routes.py",
+    "services/api/tests/app/__init__.py",
     "services/api/tests/app/test_auth.py",
-    "services/api/app/__init__.py",
-    "services/api/app/queue.py",
-    "services/api/app/auth.py",
-    "services/api/app/minio_client.py",
-    "services/api/app/db.py",
-    "services/api/app/db_utils.py",
-    "services/api/app/storage.py",
-    "services/api/app/main.py",
-    "services/api/app/dat_db.py",
+    "services/api/tests/app/test_config.py",
     "services/api/app/config.py",
+    "services/api/app/main.py",
     "services/api/app/dat_routes.py",
-    "services/worker-metrics/worker/metrics_main.py",
-    "services/worker-metrics/tests/test_metrics_main.py"
+    "services/api/app/auth.py",
+    "services/api/app/storage.py",
+    "services/api/app/db_utils.py",
+    "services/api/app/minio_client.py",
+    "services/api/app/__init__.py",
+    "services/api/app/dat_db.py",
+    "services/api/app/db.py",
+    "services/api/app/queue.py",
+    "packages/capture-core/py/pedagogyx_core/models.py",
+    "packages/capture-core/py/pedagogyx_core/__init__.py"
   ],
   "dependencies": {
     "benchmark.py": [
+      "redis",
+      "json",
       "datetime",
       "time",
-      "json",
-      "redis",
       "os"
     ],
     "test_download_benchmark.py": [
-      "tempfile",
       "botocore",
-      "time",
       "concurrent",
+      "tempfile",
+      "time",
       "os",
-      "boto3",
-      "io"
+      "io",
+      "boto3"
+    ],
+    "benchmarks/test_bench_ollama.py": [
+      "unittest",
+      "sys",
+      "requests",
+      "io",
+      "bench_ollama"
     ],
     "benchmarks/bench_ollama.py": [
-      "datetime",
       "pathlib",
+      "json",
+      "sys",
+      "datetime",
       "time",
       "requests",
-      "json",
-      "sys",
-      "argparse",
-      "os"
-    ],
-    "benchmarks/bench_yolo_trt.py": [
-      "numpy",
-      "ultralytics",
-      "datetime",
-      "pathlib",
-      "time",
-      "torch",
-      "json",
-      "sys",
+      "os",
       "argparse"
     ],
     "benchmarks/bench_whisper.py": [
-      "wave",
-      "datetime",
       "pathlib",
-      "time",
-      "torch",
       "faster_whisper",
       "json",
       "sys",
+      "datetime",
+      "time",
+      "wave",
+      "torch",
       "argparse"
     ],
-    "benchmarks/test_bench_ollama.py": [
-      "bench_ollama",
-      "requests",
+    "benchmarks/bench_yolo_trt.py": [
+      "pathlib",
+      "json",
       "sys",
-      "unittest",
-      "io"
+      "datetime",
+      "time",
+      "ultralytics",
+      "torch",
+      "numpy",
+      "argparse"
     ],
-    "benchmarks/tests/__init__.py": [],
     "benchmarks/tests/test_bench_whisper.py": [
-      "wave",
       "pathlib",
       "sys",
+      "wave",
       "os",
       "bench_whisper"
     ],
-    "tools/mock-capture/mock_capture.py": [
-      "asyncio",
-      "wave",
-      "pathlib",
+    "benchmarks/tests/__init__.py": [],
+    "tools/dat-session-sim/dat_session_cli.py": [
       "sys",
+      "PIL",
+      "cv2",
+      "time",
+      "io",
       "httpx",
-      "struct",
       "argparse"
     ],
-    "tools/dat-session-sim/dat_session_cli.py": [
-      "cv2",
-      "PIL",
-      "time",
+    "tools/mock-capture/mock_capture.py": [
+      "pathlib",
       "sys",
+      "asyncio",
+      "struct",
+      "wave",
       "httpx",
+      "argparse"
+    ],
+    "scripts/automation/ai_qa_agent.py": [
+      "json",
+      "os",
       "argparse",
-      "io"
-    ],
-    "packages/capture-core/py/pedagogyx_core/__init__.py": [
-      "pedagogyx_core"
-    ],
-    "packages/capture-core/py/pedagogyx_core/models.py": [
-      "pydantic",
-      "uuid",
-      "typing",
-      "datetime"
-    ],
-    "scripts/automation/readme_generator.py": [
-      "json",
-      "os"
-    ],
-    "scripts/automation/repo_analyzer.py": [
-      "json",
-      "re",
-      "os"
-    ],
-    "scripts/automation/ai_doc_agent.py": [
-      "json",
-      "argparse",
-      "os"
+      "openai"
     ],
     "scripts/automation/diagram_generator.py": [
       "json",
@@ -192,64 +175,96 @@
     "scripts/automation/generate_health_dashboard.py": [
       "json",
       "subprocess",
-      "datetime",
-      "os"
-    ],
-    "scripts/automation/ai_qa_agent.py": [
-      "json",
-      "openai",
-      "argparse",
-      "os"
-    ],
-    "services/worker-asr/worker/processor.py": [
-      "tempfile",
-      "datetime",
-      "botocore",
-      "time",
-      "faster_whisper",
-      "json",
-      "sys",
-      "concurrent",
-      "redis",
       "os",
-      "boto3",
-      "psycopg2"
+      "datetime"
     ],
-    "services/worker-asr/worker/asr_main.py": [
-      "traceback",
+    "scripts/automation/repo_analyzer.py": [
       "json",
-      "sys",
-      "redis",
       "os",
-      "worker"
+      "re"
+    ],
+    "scripts/automation/ai_doc_agent.py": [
+      "json",
+      "os",
+      "argparse"
+    ],
+    "scripts/automation/readme_generator.py": [
+      "json",
+      "os"
     ],
     "services/worker-asr/tests/test_processor.py": [
       "worker",
       "unittest"
     ],
+    "services/worker-asr/worker/asr_main.py": [
+      "redis",
+      "json",
+      "sys",
+      "traceback",
+      "worker",
+      "os"
+    ],
+    "services/worker-asr/worker/processor.py": [
+      "botocore",
+      "redis",
+      "faster_whisper",
+      "json",
+      "sys",
+      "concurrent",
+      "tempfile",
+      "datetime",
+      "time",
+      "os",
+      "boto3",
+      "psycopg2"
+    ],
+    "services/worker-metrics/tests/test_metrics_main.py": [
+      "json",
+      "worker",
+      "datetime",
+      "unittest"
+    ],
+    "services/worker-metrics/worker/metrics_main.py": [
+      "redis",
+      "json",
+      "sys",
+      "datetime",
+      "traceback",
+      "os",
+      "psycopg2"
+    ],
     "services/worker-cv/tests/test_cv_main.py": [
       "unittest"
-    ],
-    "services/api/tests/__init__.py": [],
-    "services/api/tests/test_main.py": [
-      "app",
-      "pytest",
-      "unittest"
-    ],
-    "services/api/tests/test_config.py": [
-      "app",
-      "pytest"
-    ],
-    "services/api/tests/test_dat_db.py": [
-      "pytest",
-      "app",
-      "unittest",
-      "uuid",
-      "psycopg2"
     ],
     "services/api/tests/test_health.py": [
       "app",
       "fastapi"
+    ],
+    "services/api/tests/test_dat_routes_extended.py": [
+      "unittest",
+      "uuid",
+      "datetime",
+      "app",
+      "fastapi"
+    ],
+    "services/api/tests/test_schools.py": [
+      "app",
+      "fastapi",
+      "unittest"
+    ],
+    "services/api/tests/test_db.py": [
+      "unittest",
+      "uuid",
+      "datetime",
+      "app",
+      "psycopg2"
+    ],
+    "services/api/tests/test_dat_db.py": [
+      "unittest",
+      "uuid",
+      "pytest",
+      "app",
+      "psycopg2"
     ],
     "services/api/tests/test_queue.py": [
       "json",
@@ -257,30 +272,16 @@
       "app",
       "unittest"
     ],
-    "services/api/tests/test_schools.py": [
+    "services/api/tests/test_main.py": [
+      "pytest",
       "app",
-      "fastapi",
       "unittest"
-    ],
-    "services/api/tests/test_dat_routes_extended.py": [
-      "datetime",
-      "app",
-      "unittest",
-      "uuid",
-      "fastapi"
     ],
     "services/api/tests/test_dat_routes.py": [
       "app",
       "uuid",
       "fastapi",
       "unittest"
-    ],
-    "services/api/tests/test_db.py": [
-      "datetime",
-      "app",
-      "unittest",
-      "uuid",
-      "psycopg2"
     ],
     "services/api/tests/test_sessions.py": [
       "app",
@@ -293,16 +294,15 @@
       "uuid",
       "unittest"
     ],
-    "services/api/tests/app/__init__.py": [],
-    "services/api/tests/app/test_config.py": [
-      "unittest",
-      "app",
-      "os"
+    "services/api/tests/__init__.py": [],
+    "services/api/tests/test_config.py": [
+      "pytest",
+      "app"
     ],
     "services/api/tests/app/test_minio_client.py": [
-      "app",
-      "botocore",
       "pytest",
+      "botocore",
+      "app",
       "unittest"
     ],
     "services/api/tests/app/test_dat_routes.py": [
@@ -311,27 +311,64 @@
       "fastapi",
       "unittest"
     ],
+    "services/api/tests/app/__init__.py": [],
     "services/api/tests/app/test_auth.py": [
-      "app",
       "pytest",
+      "fastapi",
+      "app"
+    ],
+    "services/api/tests/app/test_config.py": [
+      "app",
+      "os",
+      "unittest"
+    ],
+    "services/api/app/config.py": [
+      "pydantic_settings"
+    ],
+    "services/api/app/main.py": [
+      "sys",
+      "uuid",
+      "pydantic",
+      "asyncio",
+      "app",
+      "contextlib",
       "fastapi"
     ],
-    "services/api/app/__init__.py": [],
-    "services/api/app/queue.py": [
-      "datetime",
-      "json",
+    "services/api/app/dat_routes.py": [
       "app",
-      "redis",
-      "uuid"
+      "uuid",
+      "fastapi",
+      "pydantic"
     ],
     "services/api/app/auth.py": [
       "app",
       "fastapi"
     ],
+    "services/api/app/storage.py": [
+      "botocore",
+      "uuid",
+      "app",
+      "functools",
+      "boto3"
+    ],
+    "services/api/app/db_utils.py": [
+      "sys",
+      "app",
+      "contextlib",
+      "typing",
+      "psycopg2"
+    ],
     "services/api/app/minio_client.py": [
       "app",
-      "boto3",
-      "botocore"
+      "botocore",
+      "boto3"
+    ],
+    "services/api/app/__init__.py": [],
+    "services/api/app/dat_db.py": [
+      "app",
+      "uuid",
+      "dataclasses",
+      "psycopg2"
     ],
     "services/api/app/db.py": [
       "app",
@@ -339,58 +376,21 @@
       "datetime",
       "psycopg2"
     ],
-    "services/api/app/db_utils.py": [
-      "app",
-      "sys",
-      "contextlib",
-      "typing",
-      "psycopg2"
-    ],
-    "services/api/app/storage.py": [
-      "botocore",
-      "app",
-      "functools",
-      "uuid",
-      "boto3"
-    ],
-    "services/api/app/main.py": [
-      "asyncio",
-      "pydantic",
-      "app",
-      "sys",
-      "contextlib",
-      "uuid",
-      "fastapi"
-    ],
-    "services/api/app/dat_db.py": [
-      "dataclasses",
-      "uuid",
-      "psycopg2",
-      "app"
-    ],
-    "services/api/app/config.py": [
-      "pydantic_settings"
-    ],
-    "services/api/app/dat_routes.py": [
-      "pydantic",
-      "uuid",
-      "fastapi",
-      "app"
-    ],
-    "services/worker-metrics/worker/metrics_main.py": [
-      "datetime",
-      "traceback",
-      "json",
-      "sys",
+    "services/api/app/queue.py": [
       "redis",
-      "os",
-      "psycopg2"
-    ],
-    "services/worker-metrics/tests/test_metrics_main.py": [
       "json",
-      "worker",
+      "uuid",
       "datetime",
-      "unittest"
+      "app"
+    ],
+    "packages/capture-core/py/pedagogyx_core/models.py": [
+      "uuid",
+      "typing",
+      "datetime",
+      "pydantic"
+    ],
+    "packages/capture-core/py/pedagogyx_core/__init__.py": [
+      "pedagogyx_core"
     ]
   },
   "env_vars": []
