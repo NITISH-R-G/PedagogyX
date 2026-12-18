@@ -5,10 +5,10 @@
 ```mermaid
 graph TD
     subgraph Services
-        worker_asr["worker-asr"]
-        click worker_asr href "services/worker-asr" "Go to worker-asr source"
         web["web"]
         click web href "services/web" "Go to web source"
+        worker_asr["worker-asr"]
+        click worker_asr href "services/worker-asr" "Go to worker-asr source"
         worker_cv["worker-cv"]
         click worker_cv href "services/worker-cv" "Go to worker-cv source"
         api["api"]
